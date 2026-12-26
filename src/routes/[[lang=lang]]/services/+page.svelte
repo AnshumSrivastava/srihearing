@@ -1,6 +1,7 @@
 <script lang="ts">
   import { onMount, getContext } from 'svelte';
   import { localizeLink, getLangUrl } from '$lib';
+  import { siteConfig } from '$lib/siteConfig';
   const ctx = getContext<{ lang: 'en' | 'pa' | 'hi' }>('lang');
   let lang = $derived(ctx?.lang ?? 'en');
 
@@ -17,6 +18,7 @@
       title: 'Complete Speech & Hearing Care',
       sub: "Everything from hearing tests to children's speech therapy — under one expert roof in Ludhiana, Punjab.",
       bookBtn: 'Book Appointment',
+      waBtn: 'Inquire on WhatsApp',
       guidanceLabel: 'Need Guidance?',
       guidanceTitle: 'Not Sure Which Service You Need?',
       guidanceSub: "Call us for a free 10-minute consultation. We'll guide you to the right specialist.",
@@ -28,6 +30,7 @@
       title: 'ਸੁਣਨ ਅਤੇ ਬੋਲਣ ਦੀ ਮੁਕੰਮਲ ਦੇਖਭਾਲ',
       sub: 'ਸੁਣਨ ਦੀ ਜਾਂਚ ਤੋਂ ਲੈ ਕੇ ਬੱਚਿਆਂ ਦੀ ਸਪੀਚ ਥੈਰੇਪੀ ਤੱਕ — ਲੁਧਿਆਣਾ, ਪੰਜਾਬ ਵਿੱਚ ਇੱਕੋ ਛੱਤ ਹੇਠ ਸਭ ਕੁਝ।',
       bookBtn: 'ਮੁਲਾਕਾਤ ਬੁੱਕ ਕਰੋ',
+      waBtn: "ਵਟਸਐਪ 'ਤੇ ਪੁੱਛੋ",
       guidanceLabel: 'ਮਾਰਗਦਰਸ਼ਨ ਚਾਹੀਦਾ ਹੈ?',
       guidanceTitle: 'ਸਮਝ ਨਹੀਂ ਆ ਰਿਹਾ ਕਿ ਕਿਹੜੀ ਸੇਵਾ ਦੀ ਲੋੜ ਹੈ?',
       guidanceSub: 'ਮੁਫ਼ਤ 10 ਮਿੰਟ ਦੀ ਸਲਾਹ ਲਈ ਸਾਨੂੰ ਫ਼ੋਨ ਕਰੋ। ਅਸੀਂ ਤੁਹਾਨੂੰ ਸਹੀ ਮਾਹਰ ਕੋਲ ਭੇਜਾਂਗੇ।',
@@ -39,6 +42,7 @@
       title: 'श्रवण और वाक् की पूर्ण देखभाल',
       sub: 'सुनने की जांच से लेकर बच्चों की स्पीच थेरेपी तक — लुधियाना, पंजाब में एक ही छत के नीचे सब कुछ।',
       bookBtn: 'अपॉइंटमेंट बुक करें',
+      waBtn: 'व्हाट्सएप पर पूछें',
       guidanceLabel: 'मार्गदर्शन चाहिए?',
       guidanceTitle: 'समझ नहीं आ रहा कि किस सेवा की आवश्यकता है?',
       guidanceSub: 'मुफ्त 10 मिनट के परामर्श के लिए हमें कॉल करें। हम आपको सही विशेषज्ञ के पास भेजेंगे।',
@@ -260,10 +264,21 @@
               </li>
             {/each}
           </ul>
-          <div><a href="tel:+917986029544" class="btn btn-green">{t[lang].bookBtn}</a></div>
+          <div style="display:flex; gap:0.75rem; flex-wrap:wrap;">
+            <a href="tel:{siteConfig.phoneHref}" class="btn btn-green">{t[lang].bookBtn}</a>
+            <a
+              href="https://wa.me/{siteConfig.whatsappPrimary}?text={encodeURIComponent(`Hello, I would like to inquire about ${svc.title.en} at SRI Speech & Hearing Aid Centre, Ludhiana.`)}"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="btn btn-outline"
+            >{t[lang].waBtn}</a>
+          </div>
         </div>
         <div class="svc-detail-img">
-          <img src={svc.image} alt={svc.title[lang]} loading="lazy" />
+          <picture>
+            <source srcset={svc.image.replace('.png', '.webp')} type="image/webp" />
+            <img src={svc.image} alt="{svc.title[lang]} in Ludhiana" loading="lazy" width="600" height="400" />
+          </picture>
         </div>
       </div>
     {/each}

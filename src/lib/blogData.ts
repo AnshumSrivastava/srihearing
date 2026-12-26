@@ -5,6 +5,8 @@ export interface BlogPost {
   title: { en: string; pa: string; hi: string };
   excerpt: { en: string; pa: string; hi: string };
   date: { en: string; pa: string; hi: string };
+  isoDate: string;
+  image: string;
   readTime: { en: string; pa: string; hi: string };
   content: {
     en: string[];
@@ -29,6 +31,8 @@ export const posts: BlogPost[] = [
       hi: 'कई माता-पिता सोचते हैं कि क्या उनके बच्चे का बोलना सही तरीके से विकसित हो रहा है। यहाँ पाँच स्पष्ट चेतावनी संकेत दिए गए हैं।'
     },
     date: { en: 'May 2025', pa: 'ਮਈ 2025', hi: 'मई 2025' },
+    isoDate: '2025-05-01',
+    image: '/images/speech_therapy.png',
     readTime: { en: '4 min read', pa: '4 ਮਿੰਟ ਪੜ੍ਹਨ ਦਾ ਸਮਾਂ', hi: '4 मिनट का पाठ' },
     content: {
       en: [
@@ -75,6 +79,8 @@ export const posts: BlogPost[] = [
       hi: 'हम रिचार्जेबल और पारंपरिक बैटरी से चलने वाले हियरिंग एड्स के फायदे, नुकसान और वास्तविक लागतों का विश्लेषण करते हैं।'
     },
     date: { en: 'April 2025', pa: 'ਅਪ੍ਰੈਲ 2025', hi: 'अप्रैल 2025' },
+    isoDate: '2025-04-01',
+    image: '/images/hearing_aid.png',
     readTime: { en: '5 min read', pa: '5 ਮਿੰਟ ਪੜ੍ਹਨ ਦਾ ਸਮਾਂ', hi: '5 मिनट का पाठ' },
     content: {
       en: [
@@ -115,6 +121,8 @@ export const posts: BlogPost[] = [
       hi: 'कानों में घंटी बजना हर 8 में से 1 व्यक्ति को प्रभावित करता है। हम समझाते हैं कि टिनिटस का क्या कारण है और कौन से उपचार मदद करते हैं।'
     },
     date: { en: 'March 2025', pa: 'ਮਾਰਚ 2025', hi: 'मार्च 2025' },
+    isoDate: '2025-03-01',
+    image: '/images/hero_clinic.png',
     readTime: { en: '6 min read', pa: '6 ਮਿੰਟ ਪੜ੍ਹਨ ਦਾ ਸਮਾਂ', hi: '6 मिनट का पाठ' },
     content: {
       en: [
@@ -155,6 +163,8 @@ export const posts: BlogPost[] = [
       hi: '"वह अपने आप ठीक हो जाएगा।" हम हकलाने के बारे में सबसे आम भ्रमों को दूर करते हैं और बताते हैं कि विज्ञान क्या कहता है।'
     },
     date: { en: 'February 2025', pa: 'ਫਰਵਰੀ 2025', hi: 'फरवरी 2025' },
+    isoDate: '2025-02-01',
+    image: '/images/speech_therapy.png',
     readTime: { en: '5 min read', pa: '5 ਮਿੰਟ ਪੜ੍ਹਨ ਦਾ ਸਮਾਂ', hi: '5 मिनट का पाठ' },
     content: {
       en: [
@@ -198,6 +208,8 @@ export const posts: BlogPost[] = [
       hi: 'कॉक्लियर इम्प्लांट प्राप्त करना केवल आधी यात्रा है। इम्प्लांट के बाद की थेरेपी ही परिणाम तय करती है।'
     },
     date: { en: 'January 2025', pa: 'ਜਨਵਰੀ 2025', hi: 'जनवरी 2025' },
+    isoDate: '2025-01-01',
+    image: '/images/hero_clinic.png',
     readTime: { en: '7 min read', pa: '7 ਮਿੰਟ ਪੜ੍ਹਨ ਦਾ ਸਮਾਂ', hi: '7 मिनट का पाठ' },
     content: {
       en: [
@@ -238,6 +250,8 @@ export const posts: BlogPost[] = [
       hi: 'शिक्षक लगभग किसी भी अन्य पेशे की तुलना में अपनी आवाज का सबसे अधिक उपयोग करते हैं। आवाज की थकान को रोकने के लिए व्यावहारिक आदतें।'
     },
     date: { en: 'December 2024', pa: 'ਦਸੰਬਰ 2024', hi: 'दिसंबर 2024' },
+    isoDate: '2024-12-01',
+    image: '/images/about_team.png',
     readTime: { en: '4 min read', pa: '4 ਮਿੰਟ ਪੜ੍ਹਨ ਦਾ ਸਮਾਂ', hi: '4 मिनट का पाठ' },
     content: {
       en: [

@@ -5,32 +5,44 @@ export const prerender = true;
 export const GET = () => {
   const domain = 'https://www.srihearing.in';
   const langs = ['en', 'pa', 'hi'] as const;
-  
-  // Define static paths (base is '/' for en, or path)
-  const staticPaths = ['', '/services', '/blog', '/hearing-test'];
-  
-  // Collect all paths
-  const urls: { loc: string; alternates: { lang: string; href: string }[] }[] = [];
-  
-  // Helper to construct path for language
+  const buildDate = new Date().toISOString().split('T')[0];
+
+  const staticPaths = [
+    '',
+    '/services',
+    '/catalogue',
+    '/blog',
+    '/hearing-test',
+    '/hearing-aids-ludhiana',
+    '/speech-therapy-ludhiana',
+    '/audiometry-test-ludhiana',
+    '/privacy-policy'
+  ];
+
+  const urls: { loc: string; lastmod: string; priority: string; alternates: { lang: string; href: string }[] }[] = [];
+
   const getPath = (basePath: string, lang: 'en' | 'pa' | 'hi') => {
     if (lang === 'en') return basePath || '/';
     return `/${lang}${basePath}`;
   };
 
-  // Add static paths
   for (const path of staticPaths) {
+    const priority =
+      path === '' ? '1.0' :
+      path === '/privacy-policy' ? '0.3' :
+      path.includes('-ludhiana') || path === '/services' ? '0.9' :
+      '0.8';
+
     for (const lang of langs) {
       const loc = `${domain}${getPath(path, lang)}`;
       const alternates = langs.map(l => ({
         lang: l,
         href: `${domain}${getPath(path, l)}`
       }));
-      urls.push({ loc, alternates });
+      urls.push({ loc, lastmod: buildDate, priority, alternates });
     }
   }
 
-  // Add blog post paths
   for (const post of posts) {
     for (const lang of langs) {
       const loc = `${domain}${getPath(`/blog/${post.id}`, lang)}`;
@@ -38,20 +50,21 @@ export const GET = () => {
         lang: l,
         href: `${domain}${getPath(`/blog/${post.id}`, l)}`
       }));
-      urls.push({ loc, alternates });
+      urls.push({ loc, lastmod: post.isoDate, priority: '0.7', alternates });
     }
   }
 
   const sitemapXml = `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
         xmlns:xhtml="http://www.w3.org/1999/xhtml">
-  ${urls.map(({ loc, alternates }) => `
+  ${urls.map(({ loc, lastmod, priority, alternates }) => `
   <url>
     <loc>${loc}</loc>
+    <lastmod>${lastmod}</lastmod>
     ${alternates.map(({ lang, href }) => `<xhtml:link rel="alternate" hreflang="${lang}" href="${href}" />`).join('\n    ')}
     <xhtml:link rel="alternate" hreflang="x-default" href="${alternates.find(a => a.lang === 'en')?.href}" />
     <changefreq>monthly</changefreq>
-    <priority>${loc.endsWith('/') || loc.endsWith('/pa') || loc.endsWith('/hi') ? '1.0' : '0.8'}</priority>
+    <priority>${priority}</priority>
   </url>`).join('')}
 </urlset>`;
 

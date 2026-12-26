@@ -3,7 +3,7 @@
   import { page } from '$app/stores';
   import { posts } from '$lib/blogData';
   import { localizeLink, getLangUrl } from '$lib';
-
+  import { siteConfig } from '$lib/siteConfig';
 
   const ctx = getContext<{ lang: 'en' | 'pa' | 'hi' }>('lang');
   let lang = $derived(ctx?.lang ?? 'en');
@@ -11,51 +11,87 @@
   let post = $derived(posts.find(p => p.id === $page.params.id));
 
   const t = {
-    en: { back: 'Back to Blog', notFound: 'Post Not Found', notFoundDesc: 'Sorry, the article you are looking for does not exist.' },
-    pa: { back: 'ਬਲੌਗ ਤੇ ਵਾਪਸ ਜਾਓ', notFound: 'ਲੇਖ ਨਹੀਂ ਮਿਲਿਆ', notFoundDesc: 'ਮਾਫ਼ ਕਰਨਾ, ਜਿਹੜਾ ਲੇਖ ਤੁਸੀਂ ਲੱਭ ਰਹੇ ਹੋ ਉਹ ਮੌਜੂਦ ਨਹੀਂ ਹੈ।' },
-    hi: { back: 'ब्लॉग पर वापस जाएं', notFound: 'लेख नहीं मिला', notFoundDesc: 'क्षमा करें, आप जो लेख ढूंढ रहे हैं वह मौजूद नहीं है।' }
+    en: {
+      back: 'Back to Blog',
+      notFound: 'Post Not Found',
+      notFoundDesc: 'Sorry, the article you are looking for does not exist.',
+      ctaTitle: 'Need Personalised Guidance?',
+      ctaDesc: 'Visit our Ludhiana clinic near ESI Hospital, Jawahar Nagar for a professional hearing evaluation or speech consultation.',
+      callBtn: 'Call Now',
+      waBtn: 'WhatsApp Us',
+      testBtn: 'Take Free Online Hearing Test'
+    },
+    pa: {
+      back: 'ਬਲੌਗ ਤੇ ਵਾਪਸ ਜਾਓ',
+      notFound: 'ਲੇਖ ਨਹੀਂ ਮਿਲਿਆ',
+      notFoundDesc: 'ਮਾਫ਼ ਕਰਨਾ, ਜਿਹੜਾ ਲੇਖ ਤੁਸੀਂ ਲੱਭ ਰਹੇ ਹੋ ਉਹ ਮੌਜੂਦ ਨਹੀਂ ਹੈ।',
+      ctaTitle: 'ਕੀ ਤੁਹਾਨੂੰ ਮਾਹਿਰ ਸਲਾਹ ਚਾਹੀਦੀ ਹੈ?',
+      ctaDesc: 'ਸੁਣਨ ਦੀ ਜਾਂਚ ਜਾਂ ਸਪੀਚ ਥੈਰੇਪੀ ਲਈ ਲੁਧਿਆਣਾ ਵਿੱਚ ਸਾਡੇ ਕਲੀਨਿਕ ਤੇ ਆਓ।',
+      callBtn: 'ਹੁਣੇ ਕਾਲ ਕਰੋ',
+      waBtn: 'ਵਟਸਐਪ ਕਰੋ',
+      testBtn: 'ਮੁਫ਼ਤ ਔਨਲਾਈਨ ਸੁਣਨ ਟੈਸਟ'
+    },
+    hi: {
+      back: 'ब्लॉग पर वापस जाएं',
+      notFound: 'लेख नहीं मिला',
+      notFoundDesc: 'क्षमा करें, आप जो लेख ढूंढ रहे हैं वह मौजूद नहीं है।',
+      ctaTitle: 'क्या आपको व्यक्तिगत सलाह चाहिए?',
+      ctaDesc: 'सुनने की जांच या स्पीच थेरेपी के लिए लुधियाना में हमारे क्लिनिक पर आएं।',
+      callBtn: 'अभी कॉल करें',
+      waBtn: 'व्हाट्सएप करें',
+      testBtn: 'मुफ्त ऑनलाइन श्रवण जांच'
+    }
   };
 </script>
 
 <svelte:head>
   {#if post}
-    <title>{post.title[lang]} | SRI Speech & Hearing Clinic</title>
+    <title>{post.title[lang]} | SRI Speech &amp; Hearing Aid Centre</title>
     <meta name="description" content={post.excerpt[lang]} />
-    
-    <!-- Localized OG Overrides -->
-    <meta property="og:title" content="{post.title[lang]} | SRI Speech & Hearing Clinic" />
+    <meta property="og:type" content="article" />
+    <meta property="og:title" content="{post.title[lang]} | SRI Speech & Hearing Aid Centre" />
     <meta property="og:description" content={post.excerpt[lang]} />
-    <meta name="twitter:title" content="{post.title[lang]} | SRI Speech & Hearing Clinic" />
+    <meta property="og:image" content="{siteConfig.domain}{post.image}" />
+    <meta name="twitter:title" content="{post.title[lang]} | SRI Speech & Hearing Aid Centre" />
     <meta name="twitter:description" content={post.excerpt[lang]} />
+    <meta name="twitter:image" content="{siteConfig.domain}{post.image}" />
 
-    <!-- Schema.org BlogPosting JSON-LD -->
-    {@html `<script type="application/ld+json">
-      ${JSON.stringify({
-        "@context": "https://schema.org",
-        "@type": "BlogPosting",
-        "mainEntityOfPage": {
-          "@type": "WebPage",
-          "@id": `https://www.srihearing.in${getLangUrl(`/blog/${post.id}`, lang)}`
-        },
-        "headline": post.title[lang],
-        "description": post.excerpt[lang],
-        "image": "https://www.srihearing.in/logo.png",
-        "datePublished": post.date[lang],
-        "author": {
-          "@type": "Organization",
-          "name": "SRI Speech & Hearing Clinic",
-          "url": "https://www.srihearing.in"
-        },
-        "publisher": {
-          "@type": "Organization",
-          "name": "SRI Speech & Hearing Clinic",
-          "logo": {
-            "@type": "ImageObject",
-            "url": "https://www.srihearing.in/logo.png"
-          }
+    {@html `<script type="application/ld+json">${JSON.stringify({
+      "@context": "https://schema.org",
+      "@type": "BlogPosting",
+      "mainEntityOfPage": {
+        "@type": "WebPage",
+        "@id": `${siteConfig.domain}${getLangUrl(`/blog/${post.id}`, lang)}`
+      },
+      "headline": post.title[lang],
+      "description": post.excerpt[lang],
+      "image": `${siteConfig.domain}${post.image}`,
+      "datePublished": post.isoDate,
+      "dateModified": post.isoDate,
+      "author": {
+        "@type": "Organization",
+        "name": siteConfig.name,
+        "url": siteConfig.domain
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": siteConfig.name,
+        "logo": {
+          "@type": "ImageObject",
+          "url": `${siteConfig.domain}/logo.png`
         }
-      })}
-    </script>`}
+      }
+    })}<\/script>`}
+
+    {@html `<script type="application/ld+json">${JSON.stringify({
+      "@context": "https://schema.org",
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        { "@type": "ListItem", "position": 1, "name": "Home", "item": `${siteConfig.domain}${getLangUrl('/', lang)}` },
+        { "@type": "ListItem", "position": 2, "name": "Blog", "item": `${siteConfig.domain}${getLangUrl('/blog', lang)}` },
+        { "@type": "ListItem", "position": 3, "name": post.title[lang], "item": `${siteConfig.domain}${getLangUrl(`/blog/${post.id}`, lang)}` }
+      ]
+    })}<\/script>`}
   {:else}
     <title>Post Not Found | SRI Clinic</title>
   {/if}
@@ -72,23 +108,41 @@
 
     {#if post}
       <article>
-        <div style="display: flex; gap: 0.75rem; align-items: center; margin-bottom: 1rem;">
+        <div style="display: flex; gap: 0.75rem; align-items: center; margin-bottom: 1rem; flex-wrap: wrap;">
           <span class="blog-tag" style="margin-bottom: 0;">{post.tag[lang]}</span>
           <span style="color: var(--muted); font-size: 0.875rem;">&bull;</span>
-          <span style="color: var(--muted); font-size: 0.875rem;">{post.date[lang]} &bull; {post.readTime[lang]}</span>
+          <time datetime={post.isoDate} style="color: var(--muted); font-size: 0.875rem;">{post.date[lang]} &middot; {post.readTime[lang]}</time>
         </div>
-        
-        <h1 class="t-h2" style="font-size: clamp(2rem, 4.5vw, 3rem); margin-bottom: 2rem; line-height: 1.15; font-weight: 800;">
+
+        <h1 class="t-h2" style="font-size: clamp(2rem, 4.5vw, 3rem); margin-bottom: 1.5rem; line-height: 1.15; font-weight: 800;">
           {post.title[lang]}
         </h1>
 
-        <div class="card" style="padding: clamp(1.5rem, 4vw, 2.5rem); margin-bottom: 3rem; background: var(--white); box-shadow: var(--sh-sm);">
+        <div class="blog-hero-img">
+          <picture>
+            <source srcset={post.image.replace('.png', '.webp')} type="image/webp" />
+            <img src={post.image} alt={post.title[lang]} width="800" height="450" />
+          </picture>
+        </div>
+
+        <div class="card" style="padding: clamp(1.5rem, 4vw, 2.5rem); margin-bottom: 2.5rem; background: var(--white); box-shadow: var(--sh-sm);">
           <div style="display: flex; flex-direction: column; gap: 1.5rem;">
             {#each post.content[lang] as paragraph}
               <p class="t-body" style="font-size: 1.0625rem; line-height: 1.8;">
                 {paragraph}
               </p>
             {/each}
+          </div>
+        </div>
+
+        <!-- Post Conversion CTA -->
+        <div class="card" style="padding: 2rem; background: rgba(123,45,142,0.04); text-align: center;">
+          <h2 class="t-h3" style="margin-bottom: 0.5rem;">{t[lang].ctaTitle}</h2>
+          <p class="t-body" style="max-width: 560px; margin: 0 auto 1.5rem;">{t[lang].ctaDesc}</p>
+          <div style="display: flex; gap: 0.75rem; justify-content: center; flex-wrap: wrap;">
+            <a href="tel:{siteConfig.phoneHref}" class="btn btn-green">{t[lang].callBtn}</a>
+            <a href="https://wa.me/{siteConfig.whatsappPrimary}" target="_blank" rel="noopener noreferrer" class="btn btn-outline">{t[lang].waBtn}</a>
+            <a href={localizeLink('/hearing-test', lang)} class="btn btn-outline">{t[lang].testBtn}</a>
           </div>
         </div>
       </article>

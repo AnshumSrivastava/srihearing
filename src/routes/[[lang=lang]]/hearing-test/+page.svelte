@@ -424,7 +424,11 @@
   })}<\/script>`}
 </svelte:head>
 
-<main class="ht-page" class:is-standalone={isStandalone}>
+<div class="ht-page" class:is-standalone={isStandalone}>
+  <div class="sr-only" aria-live="polite" role="status">
+    {#if step === 'transition'}{T.leftDoneTitle}. {T.leftDoneBody}{/if}
+    {#if step === 'results'}{T.resultsTitle}{/if}
+  </div>
   {#if isStandalone}
     <header class="ht-standalone-header">
       <a href={localizeLink('/', lang)} class="ht-standalone-logo">
@@ -768,4 +772,4 @@
     {/if}
 
   </div>
-</main>
+</div>

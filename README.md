@@ -1,46 +1,34 @@
 # SRI Speech & Hearing Clinic
 
-![SRI Speech & Hearing Clinic logo](static/logo.png)
+The SRI Clinic website presents speech and hearing services, clinic information, patient resources, and contact options for the Ludhiana, Punjab practice. It supports English, Punjabi, and Hindi routes and includes an interactive hearing-awareness self-test.
 
-A welcoming, multilingual website for **SRI Speech & Hearing Clinic** in Ludhiana, Punjab. The site helps patients explore hearing and speech services, learn about the clinic, and make contact in English, Punjabi, or Hindi.
+## Patient-facing sections
 
-## Patient experience
+- Localized home pages and language selection.
+- Clinic services, hearing-care articles, and article detail pages.
+- Contact and consultation information with location and WhatsApp links.
+- Browser-based tone-response hearing self-test.
+- Responsive SvelteKit pages and static deployment output.
 
-- Language-aware pages at the root and `/{lang}` routes for English, Punjabi, and Hindi.
-- Clinic information, services, and hearing-care articles.
-- An interactive hearing-test experience intended for general awareness.
-- Consultation/contact actions, including WhatsApp and location information.
-- Responsive layouts and static pages suitable for GitHub Pages hosting.
+The hearing test is for general awareness only. It is not a diagnostic audiogram or a substitute for evaluation by a qualified hearing-care professional.
 
-> The online hearing test is informational and is not a clinical diagnosis. Patients should consult a qualified audiologist for assessment and treatment.
+## Technology and local development
 
-## Develop
+Built with SvelteKit, Svelte, TypeScript, and Vite. Requires Node.js and npm. From this directory:
 
-Requirements: Node.js and npm.
-
-```bash
+```sh
 npm install
 npm run dev
 ```
 
-Useful project scripts:
+Use `npm run check` for Svelte/TypeScript diagnostics, `npm run build` to generate the static site, and `npm run preview` to preview the build locally.
 
-```bash
-npm run check    # Svelte and TypeScript diagnostics
-npm run build    # Create the static production site
-npm run preview  # Preview the built site locally
-```
+## Project structure
 
-## Structure
+- `src/routes/[[lang=lang]]/` — localized home, services, blog, and hearing-test routes.
+- `src/params/lang.ts` — supported language route matcher.
+- `src/lib/blogData.ts` — multilingual article content.
+- `static/` — clinic logo, images, and other public assets.
+- `CNAME` and the GitHub Actions workflow — domain and static hosting configuration.
 
-- `src/routes/` contains the landing page, localized pages, blog, services, and hearing-test routes.
-- `src/lib/` contains shared components and content data (`src/lib/blogData.ts`).
-- `src/params/lang.ts` validates supported language route parameters.
-- `static/` contains the clinic logo, favicon, and static metadata files.
-- `.github/workflows/deploy.yml` builds and publishes the site.
-
-Keep translations aligned across all three supported languages when changing patient-facing content. Check the language switcher and direct localized URLs after route changes.
-
-## Deployment
-
-The project is configured for static hosting through SvelteKit’s adapter and GitHub Actions. Run `npm run build` before changing deployment configuration, and keep the canonical domain (`CNAME`) and generated sitemap aligned with the published site.
+Keep language variants aligned when editing content. Verify contact details, language links, and the generated sitemap before publishing updates.

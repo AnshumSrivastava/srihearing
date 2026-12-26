@@ -2,13 +2,13 @@
   import { onMount, getContext } from 'svelte';
   import { posts } from '$lib/blogData';
   import { localizeLink, getLangUrl } from '$lib';
+  import { siteConfig } from '$lib/siteConfig';
 
   const blogMetaDesc = {
-    en: 'Expert articles on hearing loss, hearing aids, speech therapy, stuttering, tinnitus, and voice health from SRI Speech & Hearing Clinic, Ludhiana.',
+    en: 'Expert articles on hearing loss, hearing aids, speech therapy, stuttering, tinnitus, and voice health from SRI Speech & Hearing Aid Centre, Ludhiana.',
     pa: 'ਲੁਧਿਆਣਾ ਵਿੱਚ ਸੁਣਨ ਸ਼ਕਤੀ ਦੀ ਕਮੀ, ਹੀਅਰਿੰਗ ਏਡਜ਼, ਬੱਚਿਆਂ ਦੀ ਸਪੀਚ ਥੈਰੇਪੀ, ਟਿੰਨੀਟਸ ਅਤੇ ਆਵਾਜ਼ ਸੰਬੰਧੀ ਮਾਹਰ ਲੇਖ।',
     hi: 'लुधियाना में सुनवाई हानि, हियरिंग एड्स, स्पीच थेरेपी, टिनिटस और आवाज के स्वास्थ्य से जुड़े विशेषज्ञ लेख।'
   };
-
 
   const ctx = getContext<{ lang: 'en' | 'pa' | 'hi' }>('lang');
   let lang = $derived(ctx?.lang ?? 'en');
@@ -17,12 +17,13 @@
     en: {
       label: 'Knowledge Hub',
       title: 'Speech & Hearing Insights',
-      sub: 'Expert articles from our clinical team — helping patients and families understand hearing and speech health.',
-      noteTitle: 'Note for the Clinic Team',
-      noteDesc: 'These are sample blog posts to demonstrate the layout. To publish real articles, connect to a Supabase database — posts written there will appear here after a rebuild.',
+      sub: 'Practical guides from our Ludhiana clinic team — helping patients and families understand hearing and speech health.',
+      ytTitle: 'Watch Hearing & Speech Guides on YouTube',
+      ytDesc: 'Subscribe to our official YouTube channel for tips on hearing aids, speech delay, and clinic updates.',
+      ytBtn: 'Visit YouTube Channel',
       questionLabel: 'Have a Question?',
       questionTitle: "Don't Wait",
-      questionSub: 'Call us today for expert, friendly advice — in Punjabi, Hindi, or English.',
+      questionSub: 'Call us today for friendly advice — in Punjabi, Hindi, or English.',
       callBtn: 'Call Now',
       waBtn: 'WhatsApp',
       readMore: 'Read More'
@@ -30,12 +31,13 @@
     pa: {
       label: 'ਗਿਆਨ ਕੇਂਦਰ',
       title: 'ਬੋਲਣ ਅਤੇ ਸੁਣਨ ਦੇ ਲੇਖ',
-      sub: 'ਸਾਡੀ ਕਲੀਨਿਕਲ ਟੀਮ ਦੇ ਮਾਹਰ ਲੇਖ — ਮਰੀਜ਼ਾਂ ਅਤੇ ਪਰਿਵਾਰਾਂ ਨੂੰ ਸੁਣਨ ਅਤੇ ਬੋਲਣ ਦੀ ਸਿਹਤ ਨੂੰ ਸਮਝਣ ਵਿੱਚ ਮਦਦ ਕਰਦੇ ਹਨ।',
-      noteTitle: 'ਕਲੀਨਿਕ ਟੀਮ ਲਈ ਨੋਟ',
-      noteDesc: 'ਇਹ ਲੇਖ ਲੇਆਉਟ ਦਿਖਾਉਣ ਲਈ ਨਮੂਨੇ ਵਜੋਂ ਹਨ। ਅਸਲ ਲੇਖ ਪ੍ਰਕਾਸ਼ਿਤ ਕਰਨ ਲਈ, ਸੁਪਾਬੇਸ ਡੇਟਾਬੇਸ ਨਾਲ ਕਨੈਕਟ ਕਰੋ।',
+      sub: 'ਸਾਡੀ ਲੁਧਿਆਣਾ ਕਲੀਨਿਕ ਟੀਮ ਦੇ ਲੇਖ — ਮਰੀਜ਼ਾਂ ਅਤੇ ਪਰਿਵਾਰਾਂ ਨੂੰ ਸੁਣਨ ਅਤੇ ਬੋਲਣ ਦੀ ਸਿਹਤ ਨੂੰ ਸਮਝਣ ਵਿੱਚ ਮਦਦ ਕਰਦੇ ਹਨ।',
+      ytTitle: 'ਯੂਟਿਊਬ ਤੇ ਸਾਡੀਆਂ ਵੀਡੀਓਜ਼ ਦੇਖੋ',
+      ytDesc: 'ਹੀਅਰਿੰਗ ਏਡ ਅਤੇ ਬੋਲਣ ਦੀ ਥੈਰੇਪੀ ਬਾਰੇ ਜਾਣਕਾਰੀ ਲਈ ਸਾਡੇ ਯੂਟਿਊਬ ਚੈਨਲ ਨਾਲ ਜੁੜੋ।',
+      ytBtn: 'ਯੂਟਿਊਬ ਚੈਨਲ ਖੋਲ੍ਹੋ',
       questionLabel: 'ਕੋਈ ਸਵਾਲ ਹੈ?',
       questionTitle: 'ਦੇਰੀ ਨਾ ਕਰੋ',
-      questionSub: 'ਅੱਜ ਹੀ ਮਾਹਰ ਅਤੇ ਦੋਸਤਾਨਾ ਸਲਾਹ ਲਈ ਫ਼ੋਨ ਕਰੋ — ਪੰਜਾਬੀ, ਹਿੰਦੀ, ਜਾਂ ਅੰਗਰੇਜ਼ੀ ਵਿੱਚ।',
+      questionSub: 'ਅੱਜ ਹੀ ਦੋਸਤਾਨਾ ਸਲਾਹ ਲਈ ਫ਼ੋਨ ਕਰੋ — ਪੰਜਾਬੀ, ਹਿੰਦੀ, ਜਾਂ ਅੰਗਰੇਜ਼ੀ ਵਿੱਚ।',
       callBtn: 'ਹੁਣੇ ਕਾਲ ਕਰੋ',
       waBtn: 'ਵਟਸਐਪ ਕਰੋ',
       readMore: 'ਹੋਰ ਪੜ੍ਹੋ'
@@ -43,12 +45,13 @@
     hi: {
       label: 'ज्ञान केंद्र',
       title: 'बोलने और सुनने से जुड़े लेख',
-      sub: 'हमारी क्लिनिकल टीम के विशेषज्ञ लेख — रोगियों और परिवारों को सुनने और बोलने के स्वास्थ्य को समझने में मदद करते हैं।',
-      noteTitle: 'क्लिनिक टीम के लिए नोट',
-      noteDesc: 'ये लेख केवल लेआउट प्रदर्शित करने के लिए नमूने हैं। वास्तविक लेखों को प्रकाशित करने के लिए, सुप्राबेस डेटाबेस से जुड़ें।',
+      sub: 'हमारी लुधियाना क्लिनिक टीम के लेख — रोगियों और परिवारों को सुनने और बोलने के स्वास्थ्य को समझने में मदद करते हैं।',
+      ytTitle: 'यूट्यूब पर हमारे गाइड वीडियो देखें',
+      ytDesc: 'हियरिंग एड्स, स्पीच थेरेपी और क्लिनिक अपडेट के लिए हमारे आधिकारिक यूट्यूब चैनल से जुड़ें।',
+      ytBtn: 'यूट्यूब चैनल देखें',
       questionLabel: 'कोई प्रश्न है?',
       questionTitle: 'देरी न करें',
-      questionSub: 'विशेषज्ञ और दोस्ताना सलाह के लिए आज ही कॉल करें — पंजाबी, हिंदी या अंग्रेजी में।',
+      questionSub: 'दोस्ताना सलाह के लिए आज ही कॉल करें — पंजाबी, हिंदी या अंग्रेजी में।',
       callBtn: 'अभी कॉल करें',
       waBtn: 'व्हाट्सएप करें',
       readMore: 'और पढ़ें'
@@ -65,14 +68,20 @@
 </script>
 
 <svelte:head>
-  <title>{t[lang].title} | SRI Speech & Hearing Aid Centre, Ludhiana</title>
+  <title>{t[lang].title} | SRI Speech &amp; Hearing Aid Centre, Ludhiana</title>
   <meta name="description" content={blogMetaDesc[lang]} />
-
-  <!-- Social Open Graph Overrides -->
   <meta property="og:title" content="{t[lang].title} | SRI Speech & Hearing Aid Centre, Ludhiana" />
   <meta property="og:description" content={blogMetaDesc[lang]} />
   <meta name="twitter:title" content="{t[lang].title} | SRI Speech & Hearing Aid Centre, Ludhiana" />
   <meta name="twitter:description" content={blogMetaDesc[lang]} />
+  {@html `<script type="application/ld+json">${JSON.stringify({
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      { "@type": "ListItem", "position": 1, "name": "Home", "item": `${siteConfig.domain}${getLangUrl('/', lang)}` },
+      { "@type": "ListItem", "position": 2, "name": t[lang].label, "item": `${siteConfig.domain}${getLangUrl('/blog', lang)}` }
+    ]
+  })}<\/script>`}
 </svelte:head>
 
 <section class="sec" style="padding-top: calc(var(--nav-h) + 3rem);">
@@ -87,11 +96,18 @@
   <div class="wrap">
     <div class="g3">
       {#each posts as post, i}
-        <article class="card fade-in" style="transition-delay:{i * 60}ms; display:flex; flex-direction:column;">
-          <div class="blog-card-top">{@html post.svg}</div>
+        <article class="card fade-in" style="transition-delay:{i * 60}ms; display:flex; flex-direction:column; overflow:hidden;">
+          <a href={localizeLink(`/blog/${post.id}`, lang)} class="blog-card-thumb" aria-label={post.title[lang]}>
+            <picture>
+              <source srcset={post.image.replace('.png', '.webp')} type="image/webp" />
+              <img src={post.image} alt={post.title[lang]} loading="lazy" width="600" height="338" />
+            </picture>
+          </a>
           <div class="blog-card-body">
             <span class="blog-tag">{post.tag[lang]}</span>
-            <h2 class="t-h3" style="margin-bottom:0.75rem; font-weight: 700;">{post.title[lang]}</h2>
+            <h2 class="t-h3" style="margin-bottom:0.75rem; font-weight: 700;">
+              <a href={localizeLink(`/blog/${post.id}`, lang)}>{post.title[lang]}</a>
+            </h2>
             <p class="t-body" style="font-size:0.9375rem; margin-bottom:1.25rem; flex-grow:1;">{post.excerpt[lang]}</p>
             <div class="blog-meta">
               <span>{post.date[lang]} &middot; {post.readTime[lang]}</span>
@@ -102,25 +118,28 @@
       {/each}
     </div>
 
-    <!-- Supabase note -->
-    <div class="card fade-in" style="margin-top:3rem; padding:2rem; background:rgba(123,45,142,0.03);">
-      <h3 class="t-h3" style="display:flex; align-items:center; gap:0.5rem; margin-bottom:0.5rem;">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="width:20px;height:20px;"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
-        {t[lang].noteTitle}
-      </h3>
-      <p class="t-body">{t[lang].noteDesc}</p>
+    <!-- YouTube Educational CTA -->
+    <div class="card yt-banner fade-in">
+      <div>
+        <h3 class="t-h3" style="margin-bottom:0.5rem;">{t[lang].ytTitle}</h3>
+        <p class="t-body">{t[lang].ytDesc}</p>
+      </div>
+      <a href={siteConfig.social.youtube} target="_blank" rel="noopener noreferrer" class="btn btn-green">
+        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2 31.2 31.2 0 0 0 0 12a31.2 31.2 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1A31.2 31.2 0 0 0 24 12a31.2 31.2 0 0 0-.5-5.8zM9.6 15.6V8.4l6.3 3.6-6.3 3.6z"/></svg>
+        {t[lang].ytBtn}
+      </a>
     </div>
   </div>
 </section>
 
 <div class="wrap fade-in" style="padding-bottom:4rem;">
   <div class="cta-b">
-    <p class="t-label" style="color:rgba(255,255,255,0.5);">{t[lang].questionLabel}</p>
+    <p class="t-label" style="color:rgba(255,255,255,0.6);">{t[lang].questionLabel}</p>
     <h2 class="t-h2" style="color:white; margin:0.75rem 0 0.5rem;">{t[lang].questionTitle}</h2>
-    <p class="t-body" style="color:rgba(255,255,255,0.65); max-width:460px; margin:0 auto;">{t[lang].questionSub}</p>
+    <p class="t-body" style="color:rgba(255,255,255,0.75); max-width:460px; margin:0 auto;">{t[lang].questionSub}</p>
     <div class="cta-acts">
-      <a href="tel:+917986029544" class="btn btn-cream btn-lg">{t[lang].callBtn}</a>
-      <a href="https://wa.me/917986029544" class="btn btn-ghost btn-lg">{t[lang].waBtn}</a>
+      <a href="tel:{siteConfig.phoneHref}" class="btn btn-cream btn-lg">{t[lang].callBtn}</a>
+      <a href="https://wa.me/{siteConfig.whatsappPrimary}" target="_blank" rel="noopener noreferrer" class="btn btn-ghost btn-lg">{t[lang].waBtn}</a>
     </div>
   </div>
 </div>
