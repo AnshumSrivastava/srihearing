@@ -203,6 +203,45 @@
     }
   };
 
+  const visitSteps = {
+    en: {
+      label: 'Simple 3-Step Process',
+      title: 'How Your Visit Works',
+      sub: 'No pressure, no confusion — just clear guidance at every step.',
+      steps: [
+        { n: '1', t: 'Book or Walk In', d: 'Call, WhatsApp, or visit us Mon–Sat (10–7 PM) & Sunday (11–2 PM).' },
+        { n: '2', t: 'Hearing Check & Live Trial', d: 'Complete hearing evaluation plus try leading brands comfortably in real life.' },
+        { n: '3', t: 'Custom Fitting & Support', d: 'Precision programming, clear care tips, and follow-up tuning in EN, PA & HI.' }
+      ]
+    },
+    pa: {
+      label: 'ਆਸਾਨ 3 ਕਦਮ',
+      title: 'ਤੁਹਾਡੀ ਵਿਜ਼ਿਟ ਕਿਵੇਂ ਹੁੰਦੀ ਹੈ',
+      sub: 'ਕੋਈ ਦਬਾਅ ਨਹੀਂ — ਹਰ ਕਦਮ ਤੇ ਸਾਫ਼ ਅਤੇ ਦੋਸਤਾਨਾ ਸਲਾਹ।',
+      steps: [
+        { n: '1', t: 'ਬੁੱਕ ਕਰੋ ਜਾਂ ਸਿੱਧਾ ਆਓ', d: 'ਕਾਲ, ਵਟਸਐਪ ਕਰੋ ਜਾਂ ਸੋਮ–ਸ਼ਨੀ (10–7) ਅਤੇ ਐਤਵਾਰ (11–2) ਆਓ।' },
+        { n: '2', t: 'ਸੁਣਨ ਜਾਂਚ ਅਤੇ ਲਾਈਵ ਟ੍ਰਾਇਲ', d: 'ਮੁਕੰਮਲ ਜਾਂਚ ਅਤੇ ਪ੍ਰਮੁੱਖ ਬ੍ਰਾਂਡਾਂ ਦਾ ਲਾਈਵ ਅਨੁਭਵ।' },
+        { n: '3', t: 'ਫਿਟਿੰਗ ਅਤੇ ਲੰਬੇ ਸਮੇਂ ਦੀ ਸਹਾਇਤਾ', d: 'ਸਹੀ ਪ੍ਰੋਗਰਾਮਿੰਗ ਅਤੇ ਫਾਲੋ-ਅੱਪ ਸੇਵਾ।' }
+      ]
+    },
+    hi: {
+      label: 'आसान 3 चरण',
+      title: 'आपकी विज़िट कैसे होती है',
+      sub: 'कोई दबाव नहीं — हर कदम पर स्पष्ट और भरोसेमंद मार्गदर्शन।',
+      steps: [
+        { n: '1', t: 'बुक करें या सीधे आएं', d: 'कॉल, व्हाट्सएप करें या सोम–शनि (10–7) और रविवार (11–2) आएं।' },
+        { n: '2', t: 'श्रवण जांच और लाइव ट्रायल', d: 'संपूर्ण जांच और प्रमुख ब्रांड्स का आरामदायक ट्रायल।' },
+        { n: '3', t: 'फिटिंग और निरंतर सहायता', d: 'सटीक प्रोग्रामिंग और फॉलो-अप देखभाल।' }
+      ]
+    }
+  };
+
+  const serviceAreas = [
+    'Model Gram', 'Jawahar Nagar', 'Kochar Market', 'Sarabha Nagar',
+    'Dugri', 'Pakhowal Road', 'Ferozepur Road', 'Civil Lines',
+    'Ghumar Mandi', 'BRS Nagar', 'Rishi Nagar'
+  ];
+
   const tests = [
     { txt: 'My mother can now hear clearly for the first time in a decade. The team is incredibly patient and kind.', name: 'Gurpreet Singh', role: 'Son of patient' },
     { txt: "My son started speech therapy at age 3. Within 6 months his vocabulary exploded. He loves going there.", name: 'Harjinder Kaur', role: 'Mother of patient' },
@@ -537,41 +576,57 @@
   })}<\/script>`}
 </svelte:head>
 
-<section class="hero">
-  <div class="wrap">
-    <div class="hero-grid">
-      <div>
-        <div class="hero-badge anim-up">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="width:16px;height:16px;"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg>
-          {h[lang].badge}
-        </div>
-        <h1 class="t-hero anim-up anim-d1">{h[lang].h1}<br><span style="color:var(--green)">{h[lang].h2}</span></h1>
-        <p class="t-body-lg hero-desc anim-up anim-d2">{h[lang].desc}</p>
-        <div class="hero-actions anim-up anim-d3">
-          <a href="tel:{siteConfig.phoneHref}" class="btn btn-green btn-lg">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.12.8.36 1.58.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c1.23.34 2.01.58 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
-            {h[lang].cta1}
-          </a>
-          <a href="https://wa.me/{siteConfig.whatsappPrimary}?text={encodeURIComponent('Hello, I would like to book an appointment at SRI Speech & Hearing Aid Centre, Ludhiana.')}" target="_blank" rel="noopener noreferrer" class="btn btn-outline btn-lg">
-            WhatsApp Us
-          </a>
-        </div>
-        <a href={localizeLink('/hearing-test', lang)} class="hero-quiet-link anim-up anim-d3" id="hero-hearing-test-cta">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="width:16px;height:16px;flex-shrink:0;"><path d="M3 18v-6a9 9 0 0 1 18 0v6"/><path d="M21 19a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3z"/><path d="M3 19a2 2 0 0 0 2 2h1a2 2 0 0 0 2-2v-3a2 2 0 0 0-2-2H3z"/></svg>
-          {lang === 'pa' ? 'ਮੁਫ਼ਤ ਔਨਲਾਈਨ ਸੁਣਨ ਟੈਸਟ ਕਰੋ →' : lang === 'hi' ? 'मुफ्त ऑनलाइन श्रवण जांच करें →' : 'Or take the free 3-minute online hearing test →'}
+<section class="hero hero-full">
+  <div class="hero-bg" aria-hidden="true">
+    <picture>
+      <source srcset="/images/hero_clinic.webp" type="image/webp" />
+      <img src="/images/hero_clinic.png" alt="" width="1024" height="1024" fetchpriority="high" />
+    </picture>
+    <div class="hero-scrim"></div>
+  </div>
+  <div class="wrap hero-full-inner">
+    <div class="hero-copy">
+      <div class="hero-badge hero-badge-light anim-up">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="width:16px;height:16px;"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg>
+        {h[lang].badge}
+      </div>
+      <h1 class="t-hero hero-title-light anim-up anim-d1">{h[lang].h1}<br><span>{h[lang].h2}</span></h1>
+      <p class="t-body-lg hero-desc hero-desc-light anim-up anim-d2">{h[lang].desc}</p>
+      <div class="hero-actions anim-up anim-d3">
+        <a href="tel:{siteConfig.phoneHref}" class="btn btn-cream btn-lg">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.12.8.36 1.58.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c1.23.34 2.01.58 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+          {h[lang].cta1}
         </a>
-        <div class="hero-stats anim-up anim-d4">
-          {#each h[lang].stats as s}<div class="hero-stat"><strong>{s[0]}</strong><span>{s[1]}</span></div>{/each}
-        </div>
+        <a href="https://wa.me/{siteConfig.whatsappPrimary}?text={encodeURIComponent('Hello, I would like to book an appointment at SRI Speech & Hearing Aid Centre, Ludhiana.')}" target="_blank" rel="noopener noreferrer" class="btn btn-ghost btn-lg">
+          WhatsApp Us
+        </a>
       </div>
-      <div class="anim-up anim-d2">
-        <div class="hero-img">
-          <picture>
-            <source srcset="/images/hero_clinic.webp" type="image/webp" />
-            <img src="/images/hero_clinic.png" alt="SRI Speech & Hearing Aid Centre clinic in Ludhiana" width="1024" height="1024" fetchpriority="high" />
-          </picture>
-        </div>
+      <a href={localizeLink('/hearing-test', lang)} class="hero-quiet-link hero-quiet-light anim-up anim-d3" id="hero-hearing-test-cta">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="width:16px;height:16px;flex-shrink:0;"><path d="M3 18v-6a9 9 0 0 1 18 0v6"/><path d="M21 19a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3z"/><path d="M3 19a2 2 0 0 0 2 2h1a2 2 0 0 0 2-2v-3a2 2 0 0 0-2-2H3z"/></svg>
+        {lang === 'pa' ? 'ਮੁਫ਼ਤ ਔਨਲਾਈਨ ਸੁਣਨ ਟੈਸਟ ਕਰੋ →' : lang === 'hi' ? 'मुफ्त ऑनलाइन श्रवण जांच करें →' : 'Or take the free 3-minute online hearing test →'}
+      </a>
+      <div class="hero-stats hero-stats-light anim-up anim-d4">
+        {#each h[lang].stats as s}<div class="hero-stat"><strong>{s[0]}</strong><span>{s[1]}</span></div>{/each}
       </div>
+    </div>
+  </div>
+</section>
+
+<section class="sec bg-white" id="how-it-works">
+  <div class="wrap">
+    <div class="fade-in" style="text-align:center; max-width:600px; margin:0 auto 2.5rem;">
+      <p class="t-label">{visitSteps[lang].label}</p>
+      <h2 class="t-h2" style="margin:0.75rem 0;">{visitSteps[lang].title}</h2>
+      <p class="t-body">{visitSteps[lang].sub}</p>
+    </div>
+    <div class="g3 steps-grid fade-in">
+      {#each visitSteps[lang].steps as step}
+        <div class="step-card">
+          <div class="step-num" aria-hidden="true">{step.n}</div>
+          <h3 class="t-h3">{step.t}</h3>
+          <p class="t-body" style="font-size:0.95rem;">{step.d}</p>
+        </div>
+      {/each}
     </div>
   </div>
 </section>
@@ -711,6 +766,44 @@
           </div>
         </div>
       </div>
+    </div>
+  </div>
+</section>
+
+<!-- Inside Our Clinic Gallery -->
+<section class="sec bg-cream" id="gallery">
+  <div class="wrap">
+    <div class="gallery-head fade-in">
+      <div>
+        <p class="t-label">Inside Our Clinic</p>
+        <h2 class="t-h2" style="margin:0.5rem 0 0;">Warm, Modern &amp; Welcoming Care</h2>
+      </div>
+      <a href={siteConfig.mapsUrl} target="_blank" rel="noopener noreferrer" class="btn btn-outline">
+        View Clinic Photos on Google Maps &rarr;
+      </a>
+    </div>
+    <div class="gallery-bento fade-in">
+      <figure class="gallery-tile gallery-tile-lg">
+        <picture>
+          <source srcset="/images/hero_clinic.webp" type="image/webp" />
+          <img src="/images/hero_clinic.png" alt="Consultation room at SRI Speech & Hearing Aid Centre Ludhiana" loading="lazy" width="1024" height="1024" />
+        </picture>
+        <figcaption>Friendly One-on-One Consultations</figcaption>
+      </figure>
+      <figure class="gallery-tile">
+        <picture>
+          <source srcset="/images/hearing_aid.webp" type="image/webp" />
+          <img src="/images/hearing_aid.png" alt="Rechargeable digital hearing aids and charging case" loading="lazy" width="1152" height="864" />
+        </picture>
+        <figcaption>Latest Rechargeable &amp; CIC Devices</figcaption>
+      </figure>
+      <figure class="gallery-tile">
+        <picture>
+          <source srcset="/images/speech_therapy.webp" type="image/webp" />
+          <img src="/images/speech_therapy.png" alt="Play-based speech therapy room for children in Ludhiana" loading="lazy" width="1248" height="832" />
+        </picture>
+        <figcaption>Joyful Speech Therapy for Kids</figcaption>
+      </figure>
     </div>
   </div>
 </section>
@@ -934,6 +1027,16 @@
             </p>
           </form>
         {/if}
+      </div>
+    </div>
+
+    <!-- Areas Served in Ludhiana (Local SEO & Trust) -->
+    <div class="areas-served fade-in">
+      <strong>Serving families across Ludhiana:</strong>
+      <div class="areas-chips">
+        {#each serviceAreas as area}
+          <span class="area-chip">{area}</span>
+        {/each}
       </div>
     </div>
 

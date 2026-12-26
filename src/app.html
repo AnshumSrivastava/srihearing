@@ -5,6 +5,7 @@
 		<link rel="icon" type="image/png" href="%sveltekit.assets%/favicon.png" />
 		<link rel="icon" type="image/svg+xml" href="%sveltekit.assets%/favicon.svg" />
 		<link rel="apple-touch-icon" href="%sveltekit.assets%/logo.png" />
+		<link rel="manifest" href="%sveltekit.assets%/site.webmanifest" />
 		<meta name="viewport" content="width=device-width, initial-scale=1" />
 		<meta name="theme-color" content="#7B2D8E" />
 
@@ -45,7 +46,7 @@
 			"alternateName": ["SRI Hearing Clinic Ludhiana", "SRI Speech & Hearing"],
 			"url": "https://www.srihearing.in",
 			"logo": "https://www.srihearing.in/logo.png",
-			"image": "https://www.srihearing.in/images/hero_clinic.png",
+			"image": "https://www.srihearing.in/images/og-cover.jpg",
 			"description": "Expert audiological evaluations, advanced rechargeable & CIC hearing aids, and compassionate speech therapy for children and adults in Ludhiana, Punjab.",
 			"telephone": "+91-79860-29544",
 			"email": "bvimlesh@gmail.com",
@@ -106,9 +107,41 @@
 				"https://www.youtube.com/@vimlesh34",
 				"https://maps.google.com/?q=SRI+Speech+Hearing+Ludhiana"
 			],
-			"areaServed": {
-				"@type": "City",
-				"name": "Ludhiana"
+			"areaServed": [
+				{ "@type": "City", "name": "Ludhiana" },
+				{ "@type": "Place", "name": "Model Gram, Ludhiana" },
+				{ "@type": "Place", "name": "Jawahar Nagar, Ludhiana" },
+				{ "@type": "Place", "name": "Kochar Market, Ludhiana" },
+				{ "@type": "Place", "name": "Sarabha Nagar, Ludhiana" },
+				{ "@type": "Place", "name": "Dugri, Ludhiana" },
+				{ "@type": "Place", "name": "Pakhowal Road, Ludhiana" },
+				{ "@type": "Place", "name": "Ferozepur Road, Ludhiana" },
+				{ "@type": "Place", "name": "Civil Lines, Ludhiana" },
+				{ "@type": "Place", "name": "Ghumar Mandi, Ludhiana" },
+				{ "@type": "Place", "name": "BRS Nagar, Ludhiana" },
+				{ "@type": "Place", "name": "Rishi Nagar, Ludhiana" }
+			],
+			"hasOfferCatalog": {
+				"@type": "OfferCatalog",
+				"name": "Speech & Hearing Care Services",
+				"itemListElement": [
+					{
+						"@type": "Offer",
+						"itemOffered": { "@type": "Service", "name": "Digital & Rechargeable Hearing Aids (with Live Trial)" }
+					},
+					{
+						"@type": "Offer",
+						"itemOffered": { "@type": "Service", "name": "Speech Therapy for Children & Adults" }
+					},
+					{
+						"@type": "Offer",
+						"itemOffered": { "@type": "Service", "name": "Pure Tone Audiometry (PTA) & Hearing Evaluation" }
+					},
+					{
+						"@type": "Offer",
+						"itemOffered": { "@type": "Service", "name": "Voice Therapy & Tinnitus Management" }
+					}
+				]
 			}
 		}
 		</script>

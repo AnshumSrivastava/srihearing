@@ -149,6 +149,27 @@
     isHolding = false;
   }
 
+  function handleKeyDown(e: KeyboardEvent) {
+    if (e.code !== 'Space') return;
+    const tag = (e.target as HTMLElement | null)?.tagName;
+    if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT') return;
+    if (step !== 'test-left' && step !== 'test-right') return;
+    e.preventDefault();
+    if (e.repeat) return;
+    if (!isPlaying && !sweepDone) {
+      beginSweep();
+      return;
+    }
+    onPressHear();
+  }
+
+  function handleKeyUp(e: KeyboardEvent) {
+    if (e.code !== 'Space') return;
+    if (step !== 'test-left' && step !== 'test-right') return;
+    e.preventDefault();
+    onReleaseHear();
+  }
+
   function goToRight() {
     step = 'test-right'; currentEar = 'right';
     sweepPos = 0; currentFreq = FREQ_MIN; sweepElapsed = 0;
@@ -424,6 +445,8 @@
   })}<\/script>`}
 </svelte:head>
 
+<svelte:window onkeydown={handleKeyDown} onkeyup={handleKeyUp} onblur={onReleaseHear} />
+
 <div class="ht-page" class:is-standalone={isStandalone}>
   <div class="sr-only" aria-live="polite" role="status">
     {#if step === 'transition'}{T.leftDoneTitle}. {T.leftDoneBody}{/if}
@@ -453,68 +476,103 @@
          INTRO
     ═══════════════════════════════════════════════════════════════ -->
     {#if step === 'intro'}
-    <div class="ht-intro-layout">
+    <div class="ht-mock-layout">
+      <!-- Left: Headline + 3 clean instructions -->
+      <div class="ht-mock-left">
+        <div class="ht-mock-pill">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" style="width:18px;height:18px;flex-shrink:0;"><path d="M12 2a10 10 0 1 0 10 10A10 10 0 0 0 12 2zm1 15h-2v-6h2zm0-8h-2V7h2z"/></svg>
+          <span>{lang === 'pa' ? 'ਸਵੈ-ਜਾਂਚ • ਡਾਕਟਰੀ ਨਿਦਾਨ ਨਹੀਂ' : lang === 'hi' ? 'स्व-जांच • चिकित्सीय निदान नहीं' : 'Self-Screening • Not a Clinical Diagnosis'}</span>
+        </div>
 
-      <!-- Left: Text + CTA -->
-      <div class="ht-intro-text">
-        <div class="ht-step-label"><div class="ht-step-dot"></div>{T.introSub}</div>
-        <h1 class="t-h2" style="margin-bottom:1.25rem;">{T.introTitle}</h1>
-        <p class="t-body" style="margin-bottom:2rem;">{T.introBody}</p>
-        <ul class="ht-checklist">
-          <li>
-            <div class="ht-check-ic">
+        <h1 class="ht-mock-title">{T.introTitle}</h1>
+        <p class="ht-mock-sub">
+          {lang === 'pa' ? 'ਪਤਾ ਕਰੋ ਕਿ ਤੁਸੀਂ ਕਿੰਨੀ ਚੰਗੀ ਤਰ੍ਹਾਂ ਸੁਣ ਸਕਦੇ ਹੋ।' : lang === 'hi' ? 'जानें कि आप कितनी अच्छी तरह सुन सकते हैं।' : 'Find out how well you can hear.'}
+        </p>
+
+        <div class="ht-mock-steps">
+          <div class="ht-mock-step">
+            <div class="ht-mock-ic" aria-hidden="true">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 18v-6a9 9 0 0 1 18 0v6"/><path d="M21 19a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3z"/><path d="M3 19a2 2 0 0 0 2 2h1a2 2 0 0 0 2-2v-3a2 2 0 0 0-2-2H3z"/></svg>
-            </div>{T.req1}
-          </li>
-          <li>
-            <div class="ht-check-ic">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
-            </div>{T.req2}
-          </li>
-          <li>
-            <div class="ht-check-ic">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><line x1="23" y1="9" x2="17" y2="15"/><line x1="17" y1="9" x2="23" y2="15"/></svg>
-            </div>{T.req3}
-          </li>
-        </ul>
-        <div class="ht-disclaimer-alert" style="margin: 1.75rem 0;">
-          <div class="ht-disclaimer-icon">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+            </div>
+            <div>
+              <strong>{lang === 'pa' ? 'ਹੈੱਡਫ਼ੋਨ ਵਰਤੋ' : lang === 'hi' ? 'हेडफ़ोन का उपयोग करें' : 'Use Headphones'}</strong>
+              <span>{lang === 'pa' ? 'ਚੁੱਪ ਕਮਰੇ ਵਿੱਚ ਬੈਠੋ।' : lang === 'hi' ? 'शांत कमरे में बैठें।' : 'Sit in a quiet room.'}</span>
+            </div>
           </div>
-          <div class="ht-disclaimer-content">
-            <strong>{T.disclaimerTitle}</strong>
-            <p>{T.disclaimer}</p>
+
+          <div class="ht-mock-step">
+            <div class="ht-mock-ic" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg>
+            </div>
+            <div>
+              <strong>{lang === 'pa' ? 'ਵੌਲਿਊਮ ਸੈੱਟ ਕਰੋ' : lang === 'hi' ? 'वॉल्यूम समायोजित करें' : 'Adjust Volume'}</strong>
+              <span>{lang === 'pa' ? 'ਵੌਲਿਊਮ ਲਗਭਗ 50% ਰੱਖੋ।' : lang === 'hi' ? 'वॉल्यूम लगभग 50% रखें।' : 'Keep the volume around 50%.'}</span>
+            </div>
+          </div>
+
+          <div class="ht-mock-step">
+            <div class="ht-mock-ic" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+            </div>
+            <div>
+              <strong>{lang === 'pa' ? 'ਨਤੀਜੇ ਦੇਖੋ' : lang === 'hi' ? 'परिणाम देखें' : 'View Results'}</strong>
+              <span>{lang === 'pa' ? 'ਤੁਹਾਡਾ ਨਤੀਜਾ ਅੰਤ ਵਿੱਚ ਦਿਖਾਇਆ ਜਾਵੇਗਾ।' : lang === 'hi' ? 'आपका परिणाम अंत में दिखाया जाएगा।' : 'Your result will be shown at the end.'}</span>
+            </div>
           </div>
         </div>
-        <button class="btn btn-green btn-lg" onclick={() => step = 'setup'} id="ht-start-btn">{T.startBtn}</button>
       </div>
 
-      <!-- Right: Decorative spectrum preview -->
-      <div class="ht-intro-visual">
-        <div class="ht-intro-visual-label">{T.previewLabel}</div>
-        <div class="ht-analyzer-panel">
-          <div class="ht-analyzer-topbar">
-            <span class="ht-analyzer-label">{T.spectrumLabel}</span>
-            <span class="ht-analyzer-dot idle"></span>
+      <!-- Right: Focused Test Card -->
+      <div class="ht-mock-card">
+        <div class="ht-mock-card-head">
+          <div class="ht-mock-head-brand">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true" style="width:24px;height:24px;"><line x1="4" y1="10" x2="4" y2="14"/><line x1="8" y1="6" x2="8" y2="18"/><line x1="12" y1="9" x2="12" y2="15"/><line x1="16" y1="4" x2="16" y2="20"/><line x1="20" y1="9" x2="20" y2="15"/></svg>
+            <span>{lang === 'pa' ? 'ਸੁਣਨ ਟੈਸਟ' : lang === 'hi' ? 'श्रवण परीक्षण' : 'Hearing Test'}</span>
           </div>
-          <div class="ht-analyzer-inner">
-            {#each MARKERS as m}
-              <div class="ht-grid-line" style="left:{getPosForFreq(m)*100}%"></div>
-            {/each}
-            <div class="ht-spectrum-region committed" style="left:{PREVIEW_REGION.left}%; width:{PREVIEW_REGION.width}%"></div>
-            <div class="ht-analyzer-cursor preview" style="left:72%"></div>
-          </div>
-          <div class="ht-analyzer-axis">
-            {#each MOBILE_MARKERS as m}
-              <div class="ht-axis-mk" style="left:{getPosForFreq(m)*100}%">{fmtMarker(m)}</div>
-            {/each}
-          </div>
+          <label class="sr-only" for="ht-ear-select">Select ear</label>
+          <select id="ht-ear-select" class="ht-mock-ear-select" bind:value={currentEar}>
+            <option value="left">{T.leftLabel}</option>
+            <option value="right">{T.rightLabel}</option>
+          </select>
         </div>
-        <div class="ht-intro-visual-caption">
-          <div class="ht-legend-dot committed"></div> Example audible range &nbsp;|&nbsp;
-          <div class="ht-legend-dot cursor"></div> Sweep position
+
+        <div class="ht-mock-card-body">
+          <div class="ht-ear-waves" aria-hidden="true">
+            <div class="ht-ear-circle">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M6 8.5a6.5 6.5 0 1 1 13 0c0 6-6 6-6 10a3.5 3.5 0 1 1-7 0"/>
+                <path d="M15 8.5a2.5 2.5 0 0 0-5 0v1a2 2 0 1 1 0 4"/>
+              </svg>
+            </div>
+          </div>
+
+          <p class="ht-mock-prompt">
+            {lang === 'pa' ? 'ਜਦੋਂ ਤੱਕ ਆਵਾਜ਼ ਸੁਣਾਈ ਦੇਵੇ ਬਟਨ ਦਬਾ ਕੇ ਰੱਖੋ।' : lang === 'hi' ? 'जब तक आवाज़ सुनाई दे बटन दबाकर रखें।' : 'Press and hold the button while you hear the tone.'}
+          </p>
+
+          <button
+            type="button"
+            class="ht-mock-cta"
+            id="ht-start-btn"
+            onclick={() => {
+              initAudio();
+              step = currentEar === 'right' ? 'test-right' : 'test-left';
+            }}
+          >
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" style="width:26px;height:26px;"><polygon points="6 4 20 12 6 20 6 4"/></svg>
+            <span>{lang === 'pa' ? 'ਸੁਣਨ ਲਈ ਦਬਾਓ' : lang === 'hi' ? 'सुनने के लिए दबाएं' : 'Hold to Hear'}</span>
+          </button>
         </div>
       </div>
+    </div>
+
+    <!-- Bottom Shield Disclaimer Banner -->
+    <div class="ht-mock-disclaimer">
+      <div class="ht-mock-shield" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2L4 5v6.09c0 5.05 3.41 9.76 8 10.91 4.59-1.15 8-5.86 8-10.91V5l-8-3zm-1.06 13.54L7.4 12l1.41-1.41 2.12 2.12 4.24-4.24 1.41 1.41-5.64 5.66z"/></svg>
+      </div>
+      <div class="ht-mock-divider" aria-hidden="true"></div>
+      <p>{lang === 'pa' ? 'ਇਹ ਟੈਸਟ ਸਿਰਫ਼ ਜਾਣਕਾਰੀ ਲਈ ਹੈ ਅਤੇ ਡਾਕਟਰੀ ਨਿਦਾਨ ਨਹੀਂ ਹੈ।' : lang === 'hi' ? 'यह परीक्षण केवल जानकारी के लिए है और चिकित्सीय निदान नहीं है।' : 'This test is for informational purposes only and not a medical diagnosis.'}</p>
     </div>
     {/if}
 

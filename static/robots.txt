@@ -33,4 +33,7 @@ Allow: /
 User-agent: Applebot-Extended
 Allow: /
 
+# AI summary guide
+Allow: /llms.txt
+
 Sitemap: https://www.srihearing.in/sitemap.xml

@@ -153,6 +153,26 @@
       <p class="t-body-lg">{t[lang].sub}</p>
     </div>
 
+    <!-- Interactive Style Guide (tap to filter) -->
+    <div class="style-guide" role="group" aria-label="Filter by hearing aid style">
+      {#each [
+        { key: 'RIC', title: 'RIC (Receiver-in-Canal)', desc: 'Compact, natural sound & most popular rechargeable style.' },
+        { key: 'BTE', title: 'BTE (Behind-the-Ear)', desc: 'Durable, easy to handle, ideal for mild to severe loss.' },
+        { key: 'CIC', title: 'CIC (Completely-in-Canal)', desc: 'Nearly invisible custom fit inside the ear canal.' }
+      ] as sg}
+        <button
+          type="button"
+          class="style-guide-card"
+          class:active={selectedStyle === sg.key}
+          aria-pressed={selectedStyle === sg.key}
+          onclick={() => (selectedStyle = selectedStyle === sg.key ? 'All' : sg.key)}
+        >
+          <strong>{sg.title}</strong>
+          <span>{sg.desc}</span>
+        </button>
+      {/each}
+    </div>
+
     <!-- Filter Bar -->
     <div class="cat-filters" role="search" aria-label="Filter hearing aids">
       <input

@@ -1,0 +1,22 @@
+{
+  "name": "SRI Speech & Hearing Aid Centre",
+  "short_name": "SRI Hearing",
+  "description": "Hearing aids, audiometry (PTA), speech therapy, and free online hearing screening in Ludhiana, Punjab.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#FAF7FC",
+  "theme_color": "#7B2D8E",
+  "lang": "en-IN",
+  "icons": [
+    {
+      "src": "/logo.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "/favicon.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}

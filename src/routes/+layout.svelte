@@ -22,8 +22,9 @@
   // Reactively derive the language from the URL route parameter
   let lang = $derived<('en' | 'pa' | 'hi')>(($page.params.lang as 'en' | 'pa' | 'hi') || 'en');
   let ogLocale = $derived(lang === 'pa' ? 'pa_IN' : lang === 'hi' ? 'hi_IN' : 'en_IN');
-  // Reactively derive if we are in standalone mode
+  // Reactively derive if we are in standalone mode or on the hearing test page
   let isStandalone = $derived(browser && $page.url.searchParams.has('standalone'));
+  let isHearingTest = $derived($page.url.pathname.includes('/hearing-test'));
 
   onMount(() => {
     try {
@@ -121,9 +122,9 @@
   <meta property="og:url" content="{siteConfig.domain}{getLangUrl($page.url.pathname, lang)}" />
   <meta property="og:title" content="SRI Speech &amp; Hearing Aid Centre | Ludhiana, Punjab" />
   <meta property="og:description" content="Expert audiological evaluations, advanced rechargeable hearing aids, and compassionate speech therapy for children and adults in Ludhiana, Punjab. Near ESI Hospital." />
-  <meta property="og:image" content="{siteConfig.domain}/images/hero_clinic.png" />
-  <meta property="og:image:width" content="1024" />
-  <meta property="og:image:height" content="1024" />
+  <meta property="og:image" content="{siteConfig.domain}/images/og-cover.jpg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
   <meta property="og:locale" content={ogLocale} />
   {#if lang !== 'en'}<meta property="og:locale:alternate" content="en_IN" /><OfferModal open={offerOpen} onclose={() => (offerOpen = false)} />
 {/if}
@@ -136,7 +137,7 @@
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="SRI Speech &amp; Hearing Aid Centre | Ludhiana" />
   <meta name="twitter:description" content="Expert audiological evaluations, rechargeable hearing aids, and speech therapy in Ludhiana, Punjab. Book a consultation today." />
-  <meta name="twitter:image" content="{siteConfig.domain}/images/hero_clinic.png" />
+  <meta name="twitter:image" content="{siteConfig.domain}/images/og-cover.jpg" />
   {@html `<script type="application/ld+json">
     ${JSON.stringify({
       "@context": "https://schema.org",
@@ -268,7 +269,7 @@
   {@render children()}
 </main>
 
-{#if !isStandalone}
+{#if !isStandalone && !isHearingTest}
 <!-- Footer -->
 <footer class="footer">
   <div class="wrap">
@@ -332,6 +333,8 @@
         <a href={getLangUrl($page.url.pathname, 'pa')} style="color: rgba(255,255,255,0.7); font-size: 0.8125rem; font-weight: 600; text-decoration: none;">ਪੰਜਾਬੀ</a>
         <span style="color: rgba(255,255,255,0.25); font-size: 0.8125rem;">&bull;</span>
         <a href={getLangUrl($page.url.pathname, 'hi')} style="color: rgba(255,255,255,0.7); font-size: 0.8125rem; font-weight: 600; text-decoration: none;">हिंदी</a>
+        <span style="color: rgba(255,255,255,0.25); font-size: 0.8125rem;">&bull;</span>
+        <a href="#main-content" class="ft-backtop">Back to Top &uarr;</a>
       </div>
     </div>
   </div>
