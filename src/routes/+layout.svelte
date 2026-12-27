@@ -32,6 +32,9 @@
     } catch {
       // ignore storage errors
     }
+    if (/^\/(pa|hi)?\/?$/.test(window.location.pathname) && !window.location.search.includes('standalone')) {
+      offerOpen = true;
+    }
     const onScroll = () => { scrolled = window.scrollY > 10; };
     const onClick = (e: MouseEvent) => { if (langRef && !langRef.contains(e.target as Node)) langOpen = false; };
     const onKey = (e: KeyboardEvent) => {
