@@ -126,12 +126,9 @@
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
   <meta property="og:locale" content={ogLocale} />
-  {#if lang !== 'en'}<meta property="og:locale:alternate" content="en_IN" /><OfferModal open={offerOpen} onclose={() => (offerOpen = false)} />
-{/if}
-  {#if lang !== 'pa'}<meta property="og:locale:alternate" content="pa_IN" /><OfferModal open={offerOpen} onclose={() => (offerOpen = false)} />
-{/if}
-  {#if lang !== 'hi'}<meta property="og:locale:alternate" content="hi_IN" /><OfferModal open={offerOpen} onclose={() => (offerOpen = false)} />
-{/if}
+  {#if lang !== 'en'}<meta property="og:locale:alternate" content="en_IN" />{/if}
+  {#if lang !== 'pa'}<meta property="og:locale:alternate" content="pa_IN" />{/if}
+  {#if lang !== 'hi'}<meta property="og:locale:alternate" content="hi_IN" />{/if}
 
   <!-- Twitter / X Card -->
   <meta name="twitter:card" content="summary_large_image" />
@@ -177,27 +174,10 @@
 
 <!-- Navbar -->
 {#if !isStandalone}
-{#if !offerBarDismissed}
-  <div class="offer-topbar" role="region" aria-label="Special Offer">
-    <div class="wrap offer-topbar-inner">
-      <button type="button" class="offer-topbar-btn" onclick={() => (offerOpen = true)}>
-        <span class="offer-topbar-dot" aria-hidden="true"></span>
-        <span>
-          <strong>{featuredOffer.brand} Rechargeable Hearing Aid</strong> — {formatInr(featuredOffer.priceInr ?? 40000)}
-          <span class="offer-topbar-cta">Claim Offer &rarr;</span>
-        </span>
-      </button>
-      <button type="button" class="offer-topbar-close" onclick={dismissOfferBar} aria-label="Dismiss offer announcement">
-        &times;
-      </button>
-    </div>
-  </div>
-{/if}
-<nav class="nav" class:scrolled class:with-topbar={!offerBarDismissed} aria-label="Main navigation">
+<nav class="nav" class:scrolled aria-label="Main navigation">
   <div class="wrap nav-inner">
-    <a href={localizeLink('/', lang)} class="logo" aria-label="SRI Home">
-      <img src="/logo.png" alt="SRI Speech & Hearing logo" class="logo-img" width="40" height="40" />
-      <div><span class="logo-name">{siteConfig.shortName}</span><span class="logo-sub">Ludhiana, Punjab</span></div>
+    <a href={localizeLink('/', lang)} class="logo" aria-label="SRI Speech & Hearing Home">
+      <img src="/logo-new.png" alt="SRI Speech and Hearing Aid Centre" class="logo-img" height="46" />
     </a>
 
     <ul class="nav-links">
@@ -225,8 +205,7 @@
               </a>
             {/each}
           </div>
-        <OfferModal open={offerOpen} onclose={() => (offerOpen = false)} />
-{/if}
+        {/if}
       </div>
 
       <a href="tel:{siteConfig.phoneHref}" class="btn btn-green">
@@ -238,7 +217,6 @@
     </div>
   </div>
 </nav>
-<OfferModal open={offerOpen} onclose={() => (offerOpen = false)} />
 {/if}
 
 <!-- Mobile -->
@@ -262,7 +240,6 @@
     {t[lang].call}
   </a>
 </div>
-<OfferModal open={offerOpen} onclose={() => (offerOpen = false)} />
 {/if}
 
 <main id="main-content" tabindex="-1">
@@ -276,8 +253,7 @@
     <div class="ft-grid">
       <div class="ft-brand">
         <div class="ft-logo">
-          <img src="/logo.png" alt="SRI Speech & Hearing logo" class="ft-logo-img" width="36" height="36" />
-          <div><span class="ft-logo-name">{siteConfig.shortName}</span><br><span class="ft-logo-sub">Ludhiana, Punjab</span></div>
+          <img src="/logo-new.png" alt="SRI Speech and Hearing Aid Centre" class="ft-logo-img" height="44" />
         </div>
         <p>Trusted speech therapy and hearing aid services in Ludhiana. Serving patients of all ages with compassion and clinical expertise.</p>
         <p class="ft-text-first">{t[lang].textFirst}</p>
@@ -290,8 +266,7 @@
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
               {:else if s.id === 'youtube'}
                 <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2 31.2 31.2 0 0 0 0 12a31.2 31.2 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1A31.2 31.2 0 0 0 24 12a31.2 31.2 0 0 0-.5-5.8zM9.6 15.6V8.4l6.3 3.6-6.3 3.6z"/></svg>
-              <OfferModal open={offerOpen} onclose={() => (offerOpen = false)} />
-{/if}
+              {/if}
             </a>
           {/each}
         </div>
@@ -387,7 +362,7 @@
     </div>
   </div>
 </div>
-<OfferModal open={offerOpen} onclose={() => (offerOpen = false)} />
 {/if}
-<OfferModal open={offerOpen} onclose={() => (offerOpen = false)} />
 {/if}
+
+<OfferModal open={offerOpen} onclose={() => (offerOpen = false)} />

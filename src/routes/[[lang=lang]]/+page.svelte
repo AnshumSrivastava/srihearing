@@ -586,10 +586,6 @@
   </div>
   <div class="wrap hero-full-inner">
     <div class="hero-copy">
-      <div class="hero-badge hero-badge-light anim-up">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="width:16px;height:16px;"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg>
-        {h[lang].badge}
-      </div>
       <h1 class="t-hero hero-title-light anim-up anim-d1">{h[lang].h1}<br><span>{h[lang].h2}</span></h1>
       <p class="t-body-lg hero-desc hero-desc-light anim-up anim-d2">{h[lang].desc}</p>
       <div class="hero-actions anim-up anim-d3">
