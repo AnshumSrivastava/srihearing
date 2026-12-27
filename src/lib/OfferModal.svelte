@@ -22,7 +22,7 @@
 
   let waUrl = $derived(
     `https://wa.me/${siteConfig.whatsappForm}?text=${encodeURIComponent(
-      `Hello, I would like to know more about Auditron, Hansaton & Signia hearing aids at SRI Speech & Hearing Aid Centre, Ludhiana.`
+      `Hello, I would like to know more about Auritron, Hansaton & Signia hearing aids at SRI Speech & Hearing Aid Centre, Ludhiana.`
     )}`
   );
 
@@ -37,7 +37,7 @@
       titleEnd: 'for you',
       sub: 'Explore trusted hearing technology with a free hearing check and live trial at SRI Speech & Hearing Aid Centre, Ludhiana.',
       brands: [
-        { id: 'auditron', name: 'Auditron', tag: 'Rechargeable options' },
+        { id: 'auritron', name: 'Auritron', tag: 'Rechargeable options' },
         { id: 'hansaton', name: 'HANSATON', tag: 'German heritage' },
         { id: 'signia', name: 'signia', tag: 'Bluetooth connectivity' }
       ],
@@ -54,7 +54,7 @@
       titleEnd: 'ਚੁਣੋ',
       sub: 'ਮੁਫ਼ਤ ਸੁਣਨ ਜਾਂਚ ਅਤੇ ਲਾਈਵ ਟ੍ਰਾਇਲ ਲਈ SRI ਸਪੀਚ ਐਂਡ ਹੀਅਰਿੰਗ ਏਡ ਸੈਂਟਰ, ਲੁਧਿਆਣਾ ਆਓ।',
       brands: [
-        { id: 'auditron', name: 'Auditron', tag: 'ਰਿਚਾਰਜਯੋਗ ਵਿਕਲਪ' },
+        { id: 'auritron', name: 'Auritron', tag: 'ਰਿਚਾਰਜਯੋਗ ਵਿਕਲਪ' },
         { id: 'hansaton', name: 'HANSATON', tag: 'ਜਰਮਨ ਵਿਰਾਸਤ' },
         { id: 'signia', name: 'signia', tag: 'ਬਲੂਟੁੱਥ ਕਨੈਕਟੀਵਿਟੀ' }
       ],
@@ -71,7 +71,7 @@
       titleEnd: 'चुनें',
       sub: 'मुफ्त श्रवण जांच और लाइव ट्रायल के लिए SRI स्पीच एंड हियरिंग एड सेंटर, लुधियाना आएं।',
       brands: [
-        { id: 'auditron', name: 'Auditron', tag: 'रिचार्जेबल विकल्प' },
+        { id: 'auritron', name: 'Auritron', tag: 'रिचार्जेबल विकल्प' },
         { id: 'hansaton', name: 'HANSATON', tag: 'जर्मन तकनीक' },
         { id: 'signia', name: 'signia', tag: 'ब्लूटूथ कनेक्टिविटी' }
       ],
@@ -151,11 +151,11 @@
           {#each t[lang].brands as brand}
             <div class="ha-brand-card" role="listitem">
               <div class="ha-brand-logo-row">
-                {#if brand.id === 'auditron'}
+                {#if brand.id === 'auritron'}
                   <svg class="ha-brand-mark" viewBox="0 0 28 28" fill="none" aria-hidden="true">
                     <path d="M14 4L4 23h4.6l2.4-4.8h6l2.4 4.8H24L14 4zm0 6.8l2 4.2h-4l2-4.2z" fill="#3B82F6" />
                   </svg>
-                  <span class="ha-brand-name ha-brand-name-auditron">{brand.name}</span>
+                  <span class="ha-brand-name ha-brand-name-auritron">{brand.name}</span>
                 {:else if brand.id === 'hansaton'}
                   <svg class="ha-brand-mark" viewBox="0 0 28 28" fill="none" aria-hidden="true">
                     <ellipse cx="14" cy="14" rx="12" ry="9" fill="#ffffff" />

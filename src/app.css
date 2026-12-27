@@ -2640,6 +2640,9 @@ textarea:focus-visible,
 @media (max-width: 1080px) {
   .a11y-btn-lbl { display: none; }
 }
+@media (max-width: 760px) {
+  .a11y-wrap { display: none; }
+}
 .a11y-panel {
   position: absolute;
   top: calc(100% + 8px);
@@ -3317,7 +3320,7 @@ html.a11y-calm .fade-in {
   color: #ffffff;
   line-height: 1;
 }
-.ha-brand-name-auditron {
+.ha-brand-name-auritron {
   font-size: 1.05rem;
   font-weight: 800;
   letter-spacing: -0.01em;

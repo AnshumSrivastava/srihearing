@@ -45,7 +45,7 @@
     en: {
       label: 'Hearing Aid Store',
       title: 'Hearing Aids Catalogue',
-      searchPh: 'Search Auditron, Signia, Hansaton, RIC, rechargeable...',
+      searchPh: 'Search Auritron, Signia, Hansaton, RIC, rechargeable...',
       brandLbl: 'Brand',
       styleLbl: 'Style',
       featuresLbl: 'Features',
